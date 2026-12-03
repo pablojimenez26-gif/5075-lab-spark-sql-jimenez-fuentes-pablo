@@ -1,0 +1,31 @@
+# Metadatos y almacén local de Spark / Hive
+metastore_db/
+spark-warehouse/
+derby.log
+
+# Checkpoints y datos temporales locales
+checkpoints/
+checkpoint/
+tmp/
+*.crc
+
+# Logs y depuración
+*.log
+logs/
+
+# Caché de Python y dependencias Ivy/Maven
+__pycache__/
+*.py[cod]
+*$py.class
+.ivy2/
+.cache/
+
+# Entornos virtuales e IDEs
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+.env
