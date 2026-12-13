@@ -61,10 +61,6 @@ LEFT JOIN catalogo_rutas c
 
 df_alertas_enriquecidas = spark.sql(consulta_enriquecida)
 
-# Imprimir el plan de Catalyst (Bloque 3 / Evidencia E3) antes de arrancar el stream
-print("=== PLAN DE EJECUCION CATALYST (EXPLAIN EXTENDED) ===")
-#df_alertas_enriquecidas.explain(True)
-
 # 4. Persistencia continua en HDFS en formato Parquet con checkpointing
 query = (
     df_alertas_enriquecidas.writeStream
@@ -75,6 +71,8 @@ query = (
     .trigger(processingTime="10 seconds")
     .start()
 )
+# Bloque 3 / E3: plan de Catalyst (equivalente a EXPLAIN EXTENDED) del último
+# micro-lote ejecutado; se espera a que termine el primero para que exista.
 time.sleep(12)
 print("=== PLAN DE EJECUCION CATALYST (EXPLAIN EXTENDED) ===")
 query.explain(True)
